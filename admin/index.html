@@ -1217,7 +1217,7 @@ async function fetchBibleVerse(reference) {
     if (texts.length === 0) { toast('해당 구절의 본문을 찾지 못했습니다', 'err'); return null; }
     // 성경 API 본문에 &#x27; 같은 HTML 문자 코드가 섞여 있어 일반 글자로 바꿈
     const _dec = document.createElement('textarea');
-    const text = texts.join(' ').replace(/&(#x?[0-9a-fA-F]+|[a-zA-Z]+);/g, m => { _dec.innerHTML = m; return _dec.value; });
+    const text = texts.join(' ').replace(/&(#x?[0-9a-fA-F]+|[a-zA-Z]+);/g, m => { _dec.innerHTML = m; return _dec.value; }).replace(/`/g, "'");
     // 가져오는 동안 구절이 다시 바뀌었으면 덮어쓰지 않음
     if (document.getElementById('bVerseRef').value.trim() === reference.trim()) {
       document.getElementById('bVerseText').value = text;
