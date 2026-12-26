@@ -332,6 +332,16 @@
     <div id="tab-committee" class="tab-pane" style="display:none">
       <h2>예배위원</h2>
       <div class="card">
+        <div style="background:#fafafa;border:1px solid #e4e4e4;border-radius:10px;padding:14px 16px;margin-bottom:18px;">
+          <div style="font-size:14px;font-weight:700;margin-bottom:4px;">📷 주보 사진으로 예배위원 입력</div>
+          <div style="font-size:12px;color:#888;line-height:1.6;margin-bottom:10px;">예배위원 표가 보이는 주보 사진을 올리고 분석하면 주마다 기도·찬양·헌금위원이 아래 표에 채워집니다. 없는 주는 새로 추가하고, 있는 주는 사진에서 읽은 이름으로 바꿉니다. 내용을 확인한 뒤 저장을 눌러야 반영됩니다.</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <input id="cPhotoFiles" type="file" accept="image/*" multiple style="flex:1;min-width:200px;" onchange="addCommitteePhotoFiles(this)">
+            <button type="button" id="cAnalyzeBtn" class="btn-add" style="margin-top:0;white-space:nowrap;" onclick="analyzeCommitteePhotos()">🤖 AI로 분석해서 채우기</button>
+          </div>
+          <div id="cPhotoFileList" style="display:flex;flex-direction:column;gap:4px;margin-top:8px;"></div>
+          <div id="cPhotoHint" style="font-size:12px;color:#666;margin-top:8px;line-height:1.6;"></div>
+        </div>
         <div class="committee-top">
           <input id="newWeekId" type="date">
           <button onclick="addCommitteeWeek()">+ 주차 추가</button>
@@ -1141,6 +1151,135 @@ async function saveCommittee() {
     toast('예배위원 저장됨 ✓');
   } catch(e) {
     toast('저장 실패: ' + e.message, 'err');
+  }
+}
+
+/* ── 예배위원: 주보 사진 분석 ── */
+let _committeePhotoFiles = [];
+
+function renderCommitteePhotoFileList() {
+  const box = document.getElementById('cPhotoFileList');
+  if (!box) return;
+  box.innerHTML = _committeePhotoFiles.map((f, i) => `
+    <div style="display:flex;align-items:center;gap:8px;font-size:13px;background:#fff;border:1px solid #e4e4e4;border-radius:6px;padding:5px 8px;">
+      <span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">📎 ${esc(f.name)}</span>
+      <button type="button" class="btn-icon" style="padding:2px 8px;" onclick="removeCommitteePhotoFile(${i})" title="제거">✕</button>
+    </div>
+  `).join('');
+}
+function addCommitteePhotoFiles(input) {
+  const nf = Array.from(input.files || []);
+  if (nf.length) _committeePhotoFiles = _committeePhotoFiles.concat(nf);
+  input.value = '';
+  renderCommitteePhotoFileList();
+}
+function removeCommitteePhotoFile(i) {
+  _committeePhotoFiles.splice(i, 1);
+  renderCommitteePhotoFileList();
+}
+
+function committeePhotoPrompt() {
+  const today = new Date().toISOString().slice(0, 10);
+  return (
+    '다음 이미지는 교회 주보 사진입니다. 여러 장일 수 있습니다. 주보에 있는 "예배위원" 표(날짜별로 기도, 찬양, 헌금위원 담당자가 적힌 표)만 읽어서 ' +
+    '아래 JSON 형식으로만 응답하세요. 다른 설명이나 마크다운, 코드블록 기호(```) 없이 순수 JSON 객체 하나만 출력하세요.\n\n' +
+    '{ "weeks": [ { "date": "YYYY-MM-DD", "기도": "이름", "찬양": "이름", "헌금위원": "이름" } ] }\n\n' +
+    '규칙:\n' +
+    `1. 오늘 날짜는 ${today} 입니다. 표에 연도가 없으면 주보의 날짜(예: 26-47호, 2026.12.20)나 오늘 날짜를 참고해 가장 가까운 연도로 추정하세요. 날짜는 모두 일요일이어야 합니다.\n` +
+    '2. 이름에서 직분(목사, 장로, 권사, 집사, 성도, 전도사 등)은 빼고 이름만 쓰세요. 예: "임문진권사" → "임문진".\n' +
+    '3. 한 칸에 여러 명이 적혀 있으면 쉼표(,)로 구분해 모두 쓰세요.\n' +
+    '4. 비어 있거나 읽을 수 없는 칸은 빈 문자열("")로 두세요. 이름을 지어내지 마세요.\n' +
+    '5. 예배위원 표가 사진에 없으면 {"weeks": []} 만 출력하세요.\n' +
+    '6. 반드시 유효한 JSON만 출력하세요.'
+  );
+}
+
+async function analyzeCommitteePhotos() {
+  const files = _committeePhotoFiles;
+  const hint = document.getElementById('cPhotoHint');
+  hint.textContent = '';
+  if (!files.length) { toast('사진을 먼저 선택하세요', 'err'); return; }
+  const key = geminiKey();
+  if (!key) { toast('Gemini API 키를 먼저 설정하세요 (🤖 버튼)', 'err'); openGeminiModal(); return; }
+
+  const btn = document.getElementById('cAnalyzeBtn');
+  const originalLabel = btn.textContent;
+  btn.disabled = true;
+  setBtnStatus(btn, 'loading', '분석 중');
+  try {
+    const imageParts = [];
+    for (const file of files) {
+      const dataUrl = await readFileAsDataUrl(file);
+      const m = dataUrl.match(/^data:(.+?);base64,(.+)$/);
+      if (!m) throw new Error(`이미지를 읽지 못했습니다: ${file.name}`);
+      imageParts.push({ inlineData: { mimeType: m[1], data: m[2] } });
+    }
+    const res = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${encodeURIComponent(key)}`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ parts: [...imageParts, { text: committeePhotoPrompt() }] }],
+          generationConfig: { responseMimeType: 'application/json' }
+        })
+      }
+    );
+    if (!res.ok) {
+      const errBody = await res.json().catch(() => ({}));
+      throw new Error(errBody.error?.message || `HTTP ${res.status}`);
+    }
+    const data = await res.json();
+    const text = (data.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('').trim();
+    if (!text) throw new Error('분석 결과가 비어 있습니다 (사진이 흐리거나 인식할 수 없는 형식일 수 있습니다)');
+    const parsed = extractJsonFromText(text);
+    const weeks = (Array.isArray(parsed.weeks) ? parsed.weeks : [])
+      .map(w => ({
+        date: String(w.date || '').trim(),
+        '기도': String(w['기도'] || '').trim(),
+        '찬양': String(w['찬양'] || '').trim(),
+        '헌금위원': String(w['헌금위원'] || '').trim()
+      }))
+      .filter(w => /^\d{4}-\d{2}-\d{2}$/.test(w.date) && (w['기도'] || w['찬양'] || w['헌금위원']));
+    if (!weeks.length) throw new Error('사진에서 예배위원 표를 찾지 못했습니다. 예배위원 표가 보이는 사진인지 확인해 주세요');
+
+    // 화면에 입력 중이던 값을 먼저 _committeeData에 반영해서 잃지 않게 한다
+    document.querySelectorAll('.c-input').forEach(inp => {
+      const idx = _committeeData.findIndex(r => r.week_id === inp.dataset.week && r.role === inp.dataset.role);
+      const name = inp.value.trim();
+      if (idx >= 0) _committeeData[idx].name = name;
+      else if (name) _committeeData.push({ week_id: inp.dataset.week, role: inp.dataset.role, name });
+    });
+
+    let added = 0, updated = 0, notSunday = [];
+    weeks.forEach(w => {
+      if (new Date(w.date + 'T00:00:00').getDay() !== 0) notSunday.push(w.date);
+      const exists = _committeeData.some(r => r.week_id === w.date);
+      let changed = false;
+      ['기도', '찬양', '헌금위원'].forEach(role => {
+        let row = _committeeData.find(r => r.week_id === w.date && r.role === role);
+        if (!row) { row = { week_id: w.date, role, name: '' }; _committeeData.push(row); }
+        if (w[role] && row.name !== w[role]) { row.name = w[role]; changed = true; }
+      });
+      if (!exists) added++; else if (changed) updated++;
+    });
+    _committeeData.sort((a, b) => a.week_id.localeCompare(b.week_id));
+    renderCommitteeTable();
+
+    const msg = `사진 분석 완료: ${weeks.length}주 읽음 (새로 추가 ${added}주 · 바뀜 ${updated}주) — 확인 후 저장을 눌러주세요`;
+    hint.textContent = msg + (notSunday.length ? `\n⚠ 일요일이 아닌 날짜: ${notSunday.join(', ')} (날짜가 맞는지 확인)` : '');
+    hint.style.whiteSpace = 'pre-line';
+    toast(msg + ' ✓');
+    setBtnStatus(btn, 'done');
+    _committeePhotoFiles = [];
+    renderCommitteePhotoFileList();
+  } catch (e) {
+    toast('사진 분석 실패: ' + e.message, 'err');
+    hint.textContent = '분석 실패: ' + e.message;
+    setBtnStatus(btn, 'idle');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = originalLabel;
   }
 }
 
