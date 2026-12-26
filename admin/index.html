@@ -77,6 +77,8 @@
       border-bottom: 2px solid transparent; margin-bottom: -1px;
     }
     .tab-btn:hover { color: #333; }
+    a.tab-home { text-decoration: none; color: #111; margin-right: 8px; padding-right: 22px; border-right: 1px solid #e0e0e0; white-space: nowrap; }
+    a.tab-home:hover { color: #555; }
     .tab-btn.active { color: #111; border-bottom-color: #111; }
 
     /* ── Body ── */
@@ -309,6 +311,7 @@
   </header>
 
   <div class="tab-bar">
+    <a class="tab-btn tab-home" href="/" title="희망은교회 홈페이지로 이동">🏠 홈</a>
     <button class="tab-btn" data-tab="notice"    onclick="switchTab('notice')">공지사항</button>
     <button class="tab-btn" data-tab="committee" onclick="switchTab('committee')">예배위원</button>
     <button class="tab-btn" data-tab="bulletin"  onclick="switchTab('bulletin')">주보</button>
