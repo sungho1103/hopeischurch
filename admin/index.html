@@ -406,7 +406,7 @@
               사진은 여러 장(순서 무관) 선택 가능합니다. 사진 1장당 5MB 이하를 권장하며, <b>채워진 내용은 저장 전에 꼭 확인</b>하세요.
             </div>
             <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-              <input id="bPhotoFiles" type="file" accept="image/*" multiple capture="environment" style="flex:1;min-width:200px;font-size:12px;" onchange="addBulletinPhotoFiles(this)">
+              <input id="bPhotoFiles" type="file" accept="image/*" multiple style="flex:1;min-width:200px;font-size:12px;" onchange="addBulletinPhotoFiles(this)">
               <button type="button" id="bAnalyzeBtn" class="btn-add" style="margin-top:0;white-space:nowrap;" onclick="analyzeBulletinPhotos()">🤖 AI로 분석해서 채우기</button>
             </div>
             <div id="bPhotoFileList" style="display:flex;flex-direction:column;gap:4px;margin-top:8px;"></div>
