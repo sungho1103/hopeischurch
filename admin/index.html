@@ -280,6 +280,30 @@
       .form-grid { grid-template-columns: 1fr; }
       .modal-box { padding: 20px; }
     }
+
+    /* ── 모바일: 가로로 넘치지 않게 ── */
+    @media (max-width: 640px) {
+      html, body { overflow-x: hidden; }
+      .admin-header { padding: 8px 12px; height: auto; min-height: 52px; flex-wrap: wrap; gap: 6px 10px; }
+      .admin-brand { font-size: .9rem; white-space: nowrap; }
+      .header-btns { flex-wrap: wrap; gap: 5px; width: 100%; justify-content: flex-start; }
+      .header-btns button, .header-btns a.home-link { padding: 6px 7px; white-space: nowrap; font-size: 11px; }
+      .tab-bar { padding: 0 4px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      .tab-btn { white-space: nowrap; flex: 0 0 auto; padding: 14px 14px; }
+      a.tab-home { padding-right: 14px; margin-right: 2px; }
+      .admin-body { padding: 18px 12px 48px; }
+      .card { padding: 14px; }
+      .detail-body { padding: 12px; }
+      .bulletin-top, .committee-top { flex-wrap: wrap; }
+      .bulletin-top select, .bulletin-top input,
+      .committee-top input { flex: 1 1 100%; width: 100%; min-width: 0; }
+      .bulletin-top button, .committee-top button { flex: 1 1 auto; }
+      .notice-row { flex-direction: column; }
+      .notice-row .ni-actions { flex-direction: row; }
+      #adminApp img, #adminApp video, #adminApp canvas { max-width: 100%; height: auto; }
+      #adminApp input, #adminApp select, #adminApp textarea { max-width: 100%; min-width: 0; }
+      .toast { left: 12px; right: 12px; bottom: 16px; text-align: center; }
+    }
   </style>
 </head>
 <body>
