@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#111111">
   <title>관리자 | 희망은교회</title>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
@@ -21,7 +22,7 @@
       padding: 40px 36px; width: 320px; text-align: center;
     }
     .login-card h1 { font-size: 1.3rem; font-weight: 800; margin-bottom: 6px; }
-    .login-card p  { font-size: .85rem; color: #888; margin-bottom: 28px; }
+    .login-card p  { font-size: .85rem; color: #666; margin-bottom: 28px; }
     .login-card input {
       width: 100%; padding: 10px 14px; border: 1px solid #ddd; border-radius: 8px;
       font-size: 14px; margin-bottom: 12px; outline: none;
@@ -63,7 +64,7 @@
     #idleModal .idle-btns button { flex: 1; padding: 12px; border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer; border: 1px solid #111; }
     #idleModal .idle-keep { background: #111; color: #fff; }
     #idleModal .idle-out { background: #fff; color: #111; }
-    .login-home { display: block; margin-top: 16px; text-align: center; font-size: 13px; color: #888; text-decoration: none; }
+    .login-home { display: block; margin-top: 16px; text-align: center; font-size: 13px; color: #666; text-decoration: none; }
     .login-home:hover { color: #111; text-decoration: underline; }
 
     /* ── Tab bar ── */
@@ -73,7 +74,7 @@
     }
     .tab-btn {
       padding: 14px 20px; border: none; background: transparent;
-      font-size: 14px; font-weight: 600; color: #888; cursor: pointer;
+      font-size: 14px; font-weight: 600; color: #666; cursor: pointer;
       border-bottom: 2px solid transparent; margin-bottom: -1px;
     }
     .tab-btn:hover { color: #333; }
@@ -191,7 +192,7 @@
       user-select: none; list-style: none;
     }
     details > summary::-webkit-details-marker { display: none; }
-    details > summary::before { content: "▶ "; font-size: 10px; color: #888; }
+    details > summary::before { content: "▶ "; font-size: 10px; color: #666; }
     details[open] > summary { border-radius: 8px 8px 0 0; border-bottom: none; }
     details[open] > summary::before { content: "▼ "; }
     .detail-body {
@@ -281,6 +282,52 @@
       .modal-box { padding: 20px; }
     }
 
+    /* ── 디자인 다듬기 (Web Interface Guidelines 기준) ── */
+    html { color-scheme: light; -webkit-text-size-adjust: 100%; }
+    body { font-size: 15px; -webkit-font-smoothing: antialiased; }
+    button, a, summary, label, select { touch-action: manipulation; -webkit-tap-highlight-color: rgba(0,0,0,.08); }
+    .skip-link { position: absolute; left: 12px; top: -64px; z-index: 2000; background: #111; color: #fff; padding: 10px 16px; border-radius: 8px; font-weight: 700; text-decoration: none; transition: top .15s; }
+    .skip-link:focus { top: 10px; }
+    :focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
+    .admin-header :focus-visible { outline-color: #fff; }
+    input:focus-visible, select:focus-visible, textarea:focus-visible { outline: none; }
+    .login-card input:focus { border-color: #111; box-shadow: 0 0 0 3px rgba(0,0,0,.1); }
+    .admin-body:focus { outline: none; }
+    button, a.tab-btn, a.home-link, details > summary { transition: background-color .15s, color .15s, border-color .15s, box-shadow .15s, transform .1s; }
+    button:active:not(:disabled) { transform: translateY(1px); }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    .admin-header { box-shadow: 0 2px 10px rgba(0,0,0,.18); }
+    .admin-brand { letter-spacing: -.01em; }
+    .header-btns button, .header-btns a.home-link { min-height: 36px; font-size: 13px; }
+    .tab-btn { font-size: 15px; min-height: 48px; border-bottom-width: 3px; }
+    .tab-btn:hover { background: #f6f6f6; }
+    .tab-pane h2 { font-size: 1.3rem; letter-spacing: -.01em; text-wrap: balance; margin-bottom: 18px; }
+    .card { padding: 24px; border-radius: 14px; box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 4px 14px rgba(0,0,0,.04); }
+    .form-group label { font-size: 14px; color: #444; letter-spacing: 0; text-transform: none; }
+    .data-table th { font-size: 12.5px; color: #555; }
+    .data-table, .idle-count { font-variant-numeric: tabular-nums; }
+    .data-table tbody tr:hover td { background: #fafafa; }
+    .btn-save { min-height: 48px; padding: 12px 32px; font-size: 15px; border-radius: 10px; box-shadow: 0 1px 3px rgba(0,0,0,.2); }
+    .btn-save:hover { box-shadow: 0 3px 10px rgba(0,0,0,.22); }
+    .btn-add { min-height: 40px; padding: 8px 16px; font-size: 13px; border-radius: 8px; }
+    .btn-del { min-height: 36px; padding: 6px 12px; font-size: 13px; border-radius: 6px; }
+    .btn-icon { min-width: 36px; min-height: 36px; font-size: 14px; border-radius: 6px; }
+    .bulletin-top button, .committee-top button { min-height: 44px; font-size: 14px; }
+    details > summary { min-height: 48px; display: flex; align-items: center; gap: 6px; }
+    details > summary:hover { background: #f0f0f0; }
+    .toast { font-size: 14px; padding: 12px 20px; border-radius: 10px; box-shadow: 0 6px 20px rgba(0,0,0,.25); max-width: min(92vw, 560px); }
+    .modal-wrap, #idleModal { overscroll-behavior: contain; }
+    .modal-box { border-radius: 14px; box-shadow: 0 12px 40px rgba(0,0,0,.3); }
+    [style*="color:#888"], [style*="color: #888"], [style*="color:#999"], [style*="color: #999"] { color: #666 !important; }
+    [style*="font-size:11px"], [style*="font-size: 11px"] { font-size: 12.5px !important; }
+    [style*="font-size:12px"], [style*="font-size: 12px"] { font-size: 13px !important; }
+    #adminApp input[type=file] { min-height: 0; padding: 6px !important; border: 1.5px dashed #bbb; background: #fff; }
+    #adminApp input[type=file]::file-selector-button { min-height: 40px; padding: 8px 16px; margin-right: 12px; border: 1px solid #ccc; border-radius: 8px; background: #fff; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; transition: background-color .15s; }
+    #adminApp input[type=file]::file-selector-button:hover { background: #f0f0f0; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+
     /* ── 모바일: 가로로 넘치지 않게 ── */
     @media (max-width: 640px) {
       html, body { overflow-x: hidden; }
@@ -314,8 +361,8 @@
     <h1>희망은교회</h1>
     <p>관리자 페이지</p>
     <form id="loginForm">
-      <input id="pwInput" type="password" placeholder="비밀번호" autocomplete="current-password" autofocus>
-      <div id="lockMsg" style="display:none;margin-bottom:12px;padding:10px 12px;background:#fff3f3;border:1px solid #f5c6c6;border-radius:8px;font-size:13px;color:#c0392b;line-height:1.6;"></div>
+      <input id="pwInput" type="password" placeholder="비밀번호" aria-label="비밀번호" autocomplete="current-password" autofocus>
+      <div id="lockMsg" role="alert" style="display:none;margin-bottom:12px;padding:10px 12px;background:#fff3f3;border:1px solid #f5c6c6;border-radius:8px;font-size:13px;color:#c0392b;line-height:1.6;"></div>
       <button id="loginBtn" type="submit">로그인</button>
     </form>
     <a class="login-home" href="/">← 홈페이지로 돌아가기</a>
@@ -324,8 +371,9 @@
 
 <!-- ═══════════════ ADMIN APP ═══════════════ -->
 <div id="adminApp">
+  <a class="skip-link" href="#adminMain">본문으로 건너뛰기</a>
   <header class="admin-header">
-    <span class="admin-brand">희망은교회 관리자</span>
+    <h1 class="admin-brand">희망은교회 관리자</h1>
     <div class="header-btns">
       <a class="home-link" href="/">🏠 홈페이지</a>
       <button onclick="openTokenModal()">🔑 GitHub 토큰</button>
@@ -334,15 +382,15 @@
     </div>
   </header>
 
-  <div class="tab-bar">
+  <nav class="tab-bar" aria-label="관리 메뉴">
     <a class="tab-btn tab-home" href="/" title="희망은교회 홈페이지로 이동">🏠 홈</a>
     <button class="tab-btn" data-tab="notice"    onclick="switchTab('notice')">공지사항</button>
     <button class="tab-btn" data-tab="committee" onclick="switchTab('committee')">예배위원</button>
     <button class="tab-btn" data-tab="bulletin"  onclick="switchTab('bulletin')">주보</button>
     <button class="tab-btn" data-tab="sermon"    onclick="switchTab('sermon')">설교</button>
-  </div>
+  </nav>
 
-  <div class="admin-body">
+  <main class="admin-body" id="adminMain" tabindex="-1">
 
     <!-- ── 공지사항 ── -->
     <div id="tab-notice" class="tab-pane">
@@ -363,14 +411,14 @@
           <div style="font-size:14px;font-weight:700;margin-bottom:4px;">📷 주보 사진으로 예배위원 입력</div>
           <div style="font-size:12px;color:#888;line-height:1.6;margin-bottom:10px;">예배위원 표가 보이는 주보 사진을 올리고 분석하면 주마다 기도·찬양·헌금위원이 아래 표에 채워집니다. 없는 주는 새로 추가하고, 있는 주는 사진에서 읽은 이름으로 바꿉니다. 내용을 확인한 뒤 저장을 눌러야 반영됩니다.</div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-            <input id="cPhotoFiles" type="file" accept="image/*" multiple style="flex:1;min-width:200px;" onchange="addCommitteePhotoFiles(this)">
+            <input id="cPhotoFiles" aria-label="예배위원 주보 사진 선택" type="file" accept="image/*" multiple style="flex:1;min-width:200px;" onchange="addCommitteePhotoFiles(this)">
             <button type="button" id="cAnalyzeBtn" class="btn-add" style="margin-top:0;white-space:nowrap;" onclick="analyzeCommitteePhotos()">🤖 AI로 분석해서 채우기</button>
           </div>
           <div id="cPhotoFileList" style="display:flex;flex-direction:column;gap:4px;margin-top:8px;"></div>
           <div id="cPhotoHint" style="font-size:12px;color:#666;margin-top:8px;line-height:1.6;"></div>
         </div>
         <div class="committee-top">
-          <input id="newWeekId" type="date">
+          <input id="newWeekId" aria-label="추가할 주차 날짜" type="date">
           <button onclick="addCommitteeWeek()">+ 주차 추가</button>
           <button onclick="generateNextMonth()">+ 다음달 주차 생성</button>
         </div>
@@ -413,10 +461,10 @@
     <div id="tab-bulletin" class="tab-pane" style="display:none">
       <h2>주보</h2>
       <div class="bulletin-top">
-        <select id="bulletinWeekSelect" onchange="loadBulletinWeek(this.value)">
+        <select id="bulletinWeekSelect" aria-label="주보 주차 선택" onchange="loadBulletinWeek(this.value)">
           <option value="">— 주차 선택 —</option>
         </select>
-        <input id="newBulletinDate" type="date" style="padding:9px 12px;border:1px solid #ddd;border-radius:8px;font-size:13px;outline:none;background:#fff;">
+        <input id="newBulletinDate" aria-label="새 주보 날짜" type="date" style="padding:9px 12px;border:1px solid #ddd;border-radius:8px;font-size:13px;outline:none;background:#fff;">
         <button onclick="newBulletinWeek()">새 주차 추가</button>
       </div>
 
@@ -430,7 +478,7 @@
               사진은 여러 장(순서 무관) 선택 가능합니다. 사진 1장당 5MB 이하를 권장하며, <b>채워진 내용은 저장 전에 꼭 확인</b>하세요.
             </div>
             <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-              <input id="bPhotoFiles" type="file" accept="image/*" multiple style="flex:1;min-width:200px;font-size:12px;" onchange="addBulletinPhotoFiles(this)">
+              <input id="bPhotoFiles" aria-label="주보 사진 선택" type="file" accept="image/*" multiple style="flex:1;min-width:200px;font-size:12px;" onchange="addBulletinPhotoFiles(this)">
               <button type="button" id="bAnalyzeBtn" class="btn-add" style="margin-top:0;white-space:nowrap;" onclick="analyzeBulletinPhotos()">🤖 AI로 분석해서 채우기</button>
             </div>
             <div id="bPhotoFileList" style="display:flex;flex-direction:column;gap:4px;margin-top:8px;"></div>
@@ -512,7 +560,7 @@
     <div id="tab-sermon" class="tab-pane" style="display:none">
       <h2>설교</h2>
       <div class="bulletin-top">
-        <select id="sermonFileSelect" onchange="loadSermon(this.value)">
+        <select id="sermonFileSelect" aria-label="설교 선택" onchange="loadSermon(this.value)">
           <option value="">— 설교 선택 —</option>
         </select>
         <button onclick="newSermon()">새 설교 추가</button>
@@ -553,7 +601,7 @@
             </div>
             <!-- 파일 업로드 -->
             <div style="display:flex;gap:8px;align-items:center;">
-              <input id="sImageFile" type="file" accept="image/*" style="flex:1;font-size:12px;">
+              <input id="sImageFile" aria-label="설교 사진 선택" type="file" accept="image/*" style="flex:1;font-size:12px;">
               <button type="button" class="btn-add" style="margin-top:0;white-space:nowrap;" onclick="uploadSermonImage()">GitHub에 업로드</button>
             </div>
             <!-- AI 생성 미리보기 / 사용하기 -->
@@ -601,7 +649,7 @@
       </div>
     </div>
 
-  </div><!-- /admin-body -->
+  </main><!-- /admin-body -->
 </div><!-- /adminApp -->
 
 <!-- 자동 로그아웃 안내 -->
@@ -667,7 +715,7 @@
 </div>
 
 <!-- ═══════════════ TOAST ═══════════════ -->
-<div id="toast" class="toast"></div>
+<div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
 <script>
 /* ════════════════════════════════════════════
@@ -736,7 +784,9 @@ async function ghSave(path, text, sha, msg) {
     const e = await r.json().catch(() => ({}));
     throw new Error(e.message || `${r.status}`);
   }
-  return await r.json();
+  const out = await r.json();
+  if (window.clearDirtyForPath) window.clearDirtyForPath(path);
+  return out;
 }
 
 /* ════════════════════════════════════════════
@@ -747,7 +797,7 @@ function toast(msg, type = 'ok') {
   t.textContent = msg;
   t.className = 'toast show' + (type === 'err' ? ' err' : '');
   clearTimeout(t._tid);
-  t._tid = setTimeout(() => { t.className = 'toast'; }, 2800);
+  t._tid = setTimeout(() => { t.className = 'toast'; }, type === 'err' ? 6500 : 2800);
 }
 
 /* ════════════════════════════════════════════
@@ -827,6 +877,7 @@ function login(pw) {
 }
 
 function logout() {
+  if (window.__dirty) window.__dirty.clear();
   sessionStorage.removeItem('admin');
   sessionStorage.removeItem('admin_last');
   location.reload();
@@ -887,14 +938,18 @@ function showAdmin() {
    탭 전환
 ════════════════════════════════════════════ */
 function switchTab(tab) {
-  document.querySelectorAll('.tab-btn').forEach(b =>
-    b.classList.toggle('active', b.dataset.tab === tab)
-  );
+  document.querySelectorAll('.tab-btn').forEach(b => {
+    const on = b.dataset.tab === tab;
+    b.classList.toggle('active', on);
+    if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+  });
+  // 저장 안 한 수정이 있으면 서버 값으로 다시 불러와 덮어쓰지 않는다
+  const _keep = !!(window.__dirty && window.__dirty.has('tab-' + tab));
   document.querySelectorAll('.tab-pane').forEach(p =>
     p.style.display = (p.id === `tab-${tab}`) ? '' : 'none'
   );
-  if (tab === 'notice')    loadNotice();
-  if (tab === 'committee') loadCommittee();
+  if (tab === 'notice'    && !_keep) loadNotice();
+  if (tab === 'committee' && !_keep) loadCommittee();
   if (tab === 'bulletin')  loadBulletinIndex();
   if (tab === 'sermon')    loadSermonIndex();
 }
@@ -994,7 +1049,7 @@ function makeNoticeRow(text='', link_url='', link_text='') {
     <div class="ni-actions">
       <button class="btn-icon" onclick="noticeMove(this,-1)" title="위로">▲</button>
       <button class="btn-icon" onclick="noticeMove(this,1)"  title="아래로">▼</button>
-      <button class="btn-icon ni-del" onclick="this.closest('.notice-row').remove()" title="삭제">🗑</button>
+      <button class="btn-icon ni-del" onclick="if(confirm('이 공지 항목을 삭제할까요?\n(저장을 눌러야 실제로 반영됩니다)')){this.closest('.notice-row').remove();markDirtyTab('tab-notice')}" title="삭제">🗑</button>
     </div>
   `;
   return div;
@@ -1147,6 +1202,7 @@ function generateNextMonth() {
 }
 
 function deleteCommitteeWeek(weekId) {
+  if (!confirm(`${weekId} 주차 예배위원을 표에서 삭제할까요?\n(저장을 눌러야 실제로 반영됩니다)`)) return;
   _committeeData = _committeeData.filter(r => r.week_id !== weekId);
   renderCommitteeTable();
 }
@@ -1297,6 +1353,7 @@ async function analyzeCommitteePhotos() {
     hint.textContent = msg + (notSunday.length ? `\n⚠ 일요일이 아닌 날짜: ${notSunday.join(', ')} (날짜가 맞는지 확인)` : '');
     hint.style.whiteSpace = 'pre-line';
     toast(msg + ' ✓');
+    markDirtyTab('tab-committee');
     setBtnStatus(btn, 'done');
     _committeePhotoFiles = [];
     renderCommitteePhotoFileList();
@@ -1902,6 +1959,7 @@ async function analyzeBulletinPhotos() {
     const msg = `사진 분석 완료: 예배순서 ${cleanedOrder.length}개 · 소식 ${news.length}개 — 저장 전에 꼭 확인하세요`;
     hint.textContent = msg + (unknownSteps.length ? ` (표준 명칭이 아닌 항목 ${unknownSteps.length}개 포함, 확인 필요)` : '');
     toast(msg + ' ✓');
+    markDirtyTab('tab-bulletin');
     setBtnStatus(btn, 'done');
   } catch(e) {
     toast('사진 분석 실패: ' + e.message, 'err');
@@ -2605,6 +2663,79 @@ window.onload = function() {
     }
   });
 };
+</script>
+<script>
+/* 접근성 보정 · 저장 안 한 수정 경고 · Esc로 팝업 닫기 */
+(function () {
+  const dirty = window.__dirty = new Set();
+  window.markDirtyTab = id => dirty.add(id);
+  window.clearDirtyForPath = path => {
+    const id = path === 'data/notice.json' ? 'tab-notice'
+      : /committee\.json$/.test(path) ? 'tab-committee'
+      : path.startsWith('bulletin/') ? 'tab-bulletin'
+      : path.startsWith('sermon/') ? 'tab-sermon' : null;
+    if (id) dirty.delete(id);
+  };
+  const markFrom = el => { const p = el.closest && el.closest('.tab-pane'); if (p) dirty.add(p.id); };
+  document.addEventListener('input', e => {
+    const t = e.target;
+    if (t.type === 'file' || t.tagName === 'SELECT') return;
+    markFrom(t);
+  });
+  document.addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('button');
+    if (!b || b.classList.contains('btn-save')) return;
+    if (b.matches('.btn-add, .btn-del, .btn-icon, .ni-del, .bulletin-top button, .committee-top button')) markFrom(b);
+  });
+  window.addEventListener('beforeunload', e => {
+    if (dirty.size) { e.preventDefault(); e.returnValue = ''; }
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    ['tokenModal', 'geminiModal', 'thumbPreviewModal'].forEach(id => {
+      const m = document.getElementById(id);
+      if (m && m.classList.contains('open')) m.classList.remove('open');
+    });
+  });
+
+  const NAMES = [
+    ['.c-input', el => el.dataset.week + ' ' + el.dataset.role],
+    ['.c-week', '날짜'], ['.o-step', '순서'], ['.o-content', '내용'], ['.o-person', '담당'],
+    ['.ni-text', '공지 내용'], ['.ni-link-url', '링크 URL'], ['.ni-link-text', '링크 텍스트'],
+    ['.news-row input', '교회 소식']
+  ];
+  function pass() {
+    document.querySelectorAll('button[title]:not([aria-label])').forEach(b => b.setAttribute('aria-label', b.title));
+    NAMES.forEach(([sel, v]) => document.querySelectorAll(sel + ':not([aria-label])')
+      .forEach(el => el.setAttribute('aria-label', typeof v === 'function' ? v(el) : v)));
+    document.querySelectorAll('.form-group').forEach(g => {
+      const l = g.querySelector(':scope > label');
+      if (!l || l.htmlFor) return;
+      const c = g.querySelector('input:not([type=hidden]), select, textarea');
+      if (!c) return;
+      if (!c.id) c.id = 'f_' + Math.random().toString(36).slice(2, 8);
+      l.htmlFor = c.id;
+    });
+    document.querySelectorAll('#adminApp input:not([type=hidden]), #adminApp select, #adminApp textarea').forEach(el => {
+      if (el.hasAttribute('aria-label') || (el.labels && el.labels.length)) return;
+      const n = el.getAttribute('placeholder') || el.title;
+      if (n) el.setAttribute('aria-label', n);
+    });
+    document.querySelectorAll('#adminApp input[type=text], #adminApp input[type=url], #adminApp input:not([type]), #adminApp textarea').forEach(el => {
+      if (!el.hasAttribute('autocomplete')) el.setAttribute('autocomplete', 'off');
+    });
+    document.querySelectorAll('.modal-box').forEach(b => {
+      if (b.getAttribute('role')) return;
+      b.setAttribute('role', 'dialog'); b.setAttribute('aria-modal', 'true');
+      const h = b.querySelector('h3'); if (h) b.setAttribute('aria-label', h.textContent.trim());
+    });
+  }
+  let q = 0;
+  const sched = () => { if (q) return; q = requestAnimationFrame(() => { q = 0; pass(); }); };
+  new MutationObserver(sched).observe(document.body, { childList: true, subtree: true });
+  pass();
+})();
 </script>
 </body>
 </html>
